@@ -1,0 +1,200 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <p class="eyebrow">TRAVEL PLANNING MADE SIMPLE</p>
+
+    <h1>Choose a trip based on more than price.</h1>
+
+    <p>
+        Compare Tokyo, Bangkok, and Barcelona using your
+        budget, interests, and historical weather.
+        You can also change the example travel costs.
+    </p>
+</section>
+
+{% if error %}
+<div class="error">
+    {{ error }}
+</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('index') }}">
+
+    <section class="panel">
+
+        <h2>1. Your trip details</h2>
+
+        <div class="form-grid">
+
+            <label>
+                Number of travelers
+
+                <input type="number"
+                       name="travelers"
+                       min="1" max="25"
+                       required
+                       value="{{ values.get('travelers', 4) }}">
+            </label>
+
+            <label>
+                Budget per person ($)
+
+                <input type="number"
+                       name="budget"
+                       min="1" max="100000"
+                       step="0.01"
+                       required
+                       value="{{ values.get('budget', 2000) }}">
+            </label>
+
+            <label>
+                Travel month
+
+                <select name="month" required>
+
+                    {% for number, name in months %}
+
+                    <option value="{{ number }}"
+                        {% if values.get('month', '6')|int == number %}
+                        selected
+                        {% endif %}>
+                        {{ name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+            </label>
+
+            <label>
+                Preferred high temperature (°F)
+
+                <input type="number"
+                       name="temperature"
+                       min="-30" max="125"
+                       step="1"
+                       required
+                       value="{{ values.get('temperature', 75) }}">
+            </label>
+
+        </div>
+    </section>
+
+
+    <section class="panel">
+
+        <h2>2. What matters most to you?</h2>
+
+        <p class="muted">
+            Use 1 for less important and 5 for very important.
+        </p>
+
+        <div class="form-grid">
+
+            {% for factor, label, default in factors %}
+
+            <label>
+                {{ label }}
+
+                <select name="{{ factor }}" required>
+
+                    {% for number in [1, 2, 3, 4, 5] %}
+
+                    <option value="{{ number }}"
+                        {% if values.get(factor, default)|int == number %}
+                        selected
+                        {% endif %}>
+                        {{ number }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+            </label>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+
+    <section class="panel">
+
+        <h2>3. Compare your destinations</h2>
+
+        <p class="muted">
+            These are example prices in dollars, not live quotes.
+            You can edit them.
+        </p>
+
+        <div class="destination-grid">
+
+            {% for trip in destinations %}
+
+            <div class="destination-card">
+
+                <h3>{{ trip["name"] }}</h3>
+
+                {% for field, label in expenses %}
+
+                <label>
+                    {{ label }} ($)
+
+                    <input type="number"
+                           name="{{ trip['slug'] }}_{{ field }}"
+                           min="0" max="100000"
+                           step="0.01"
+                           required
+                           value="{{ values.get(trip['slug'] + '_' + field, trip[field]) }}">
+                </label>
+
+                {% endfor %}
+
+                <label>
+                    How well does this match your interests? (1–5)
+
+                    <select name="{{ trip['slug'] }}_interests"
+                            required>
+
+                        {% for number in [1, 2, 3, 4, 5] %}
+
+                        <option value="{{ number }}"
+                            {% if values.get(trip['slug'] + '_interests', trip['interests'])|int == number %}
+                            selected
+                            {% endif %}>
+                            {{ number }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+                </label>
+
+                <p class="small-note">
+                    Convenience and trip-pace ratings are
+                    fixed example values in this version.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <button type="submit" class="main-button">
+        Compare my trips
+    </button>
+
+    <p class="small-note centered">
+        Weather uses June 1–7, 2025, or the first seven days
+        of whichever month you select in 2025.
+        This is historical information, not a forecast.
+    </p>
+
+</form>
+
+{% endblock %}
