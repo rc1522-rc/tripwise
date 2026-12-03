@@ -1,0 +1,191 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+
+    <p class="eyebrow">YOUR TRIPWISE RESULTS</p>
+
+    <h1>Your destination comparison</h1>
+
+    <p>
+        Estimated costs for {{ travelers }} traveler(s),
+        with a budget of ${{ '%.2f'|format(budget) }} per person.
+        Weather sample: {{ month_name }} 1–7, 2025.
+    </p>
+
+</section>
+
+
+{% if not weather_available %}
+
+<div class="notice">
+
+    Weather wasn't available for every destination,
+    so weather was excluded from all scores
+    to keep the comparison fair.
+
+</div>
+
+{% endif %}
+
+
+<section class="recommendations">
+
+    <div class="recommendation">
+
+        <span class="eyebrow">BEST OVERALL MATCH</span>
+
+        <h2>{{ best_overall["name"] }}</h2>
+
+        <p>
+            {{ best_overall["score"] }} / 5 overall score
+        </p>
+
+    </div>
+
+    <div class="recommendation">
+
+        <span class="eyebrow">BEST WITHIN BUDGET</span>
+
+        {% if best_affordable %}
+
+            <h2>{{ best_affordable["name"] }}</h2>
+
+            <p>
+                ${{ '%.2f'|format(best_affordable["cost"]) }}
+                per person
+            </p>
+
+        {% else %}
+
+            <h2>No trip fits yet</h2>
+
+            <p>
+                Try increasing your budget or
+                adjusting the costs.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<section class="panel">
+
+    <h2>How your destinations compare</h2>
+
+    <p class="muted">
+        Ranked using your importance weights.
+        Scores are based on price, historical weather
+        when available, and example or user ratings.
+    </p>
+
+    <div class="results-grid">
+
+        {% for trip in trips %}
+
+        <article class="result-card">
+
+            <p class="eyebrow">
+                RANK {{ loop.index }}
+            </p>
+
+            <h3>{{ trip["name"] }}</h3>
+
+            <p class="score">
+                {{ trip["score"] }}
+                <span>/ 5</span>
+            </p>
+
+            <p>
+                <strong>
+                    ${{ '%.2f'|format(trip["cost"]) }}
+                </strong>
+                per person
+            </p>
+
+            {% if trip["over_budget"] == 0 %}
+
+                <p class="good">Within budget</p>
+
+            {% else %}
+
+                <p class="bad">
+                    ${{ '%.2f'|format(trip["over_budget"]) }}
+                    over budget per person
+                </p>
+
+                <p class="small-note">
+                    You'd need to save this amount
+                    per traveler to fit your budget.
+                </p>
+
+            {% endif %}
+
+            <hr>
+
+            <p>
+                Affordability: {{ trip["affordability_rating"] }}/5
+            </p>
+
+            <p>
+                Interests: {{ trip["interests"] }}/5
+            </p>
+
+            <p>
+                Convenience (example): {{ trip["convenience"] }}/5
+            </p>
+
+            <p>
+                Trip pace (example): {{ trip["pace"] }}/5
+            </p>
+
+            {% if weather_available %}
+
+                <p>
+                    Weather fit: {{ trip["weather_rating"] }}/5
+                </p>
+
+                <p>
+                    Historical average daily high:
+                    {{ trip["weather"]["average_high"] }}°F
+                </p>
+
+                <p>
+                    Historical precipitation:
+                    {{ trip["weather"]["total_rain"] }} inches
+                </p>
+
+            {% else %}
+
+                <p class="muted">
+                    Historical weather unavailable
+                </p>
+
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<p class="small-note">
+    Prices are user-entered estimates.
+    Historical weather is from one sample week in 2025,
+    not a forecast. Weather ratings use simple rules.
+</p>
+
+<a href="{{ url_for('index') }}"
+   class="main-button link-button">
+    Compare again
+</a>
+
+{% endblock %}
