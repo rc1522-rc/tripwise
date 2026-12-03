@@ -3,7 +3,7 @@
 
 {% block content %}
 
-<section class="hero">
+<section class="hero results-hero">
 
     <p class="eyebrow">YOUR TRIPWISE RESULTS</p>
 
@@ -101,6 +101,15 @@
                 <span>/ 5</span>
             </p>
 
+
+            <div class="score-track">
+
+                <div class="score-fill"
+                    style="width: {{ trip['score'] * 20 }}%;">
+                </div>
+
+            </div>
+
             <p>
                 <strong>
                     ${{ '%.2f'|format(trip["cost"]) }}
@@ -118,11 +127,22 @@
                     ${{ '%.2f'|format(trip["over_budget"]) }}
                     over budget per person
                 </p>
+                
+                <div class="savings-box">
 
-                <p class="small-note">
-                    You'd need to save this amount
-                    per traveler to fit your budget.
-                </p>
+                    <strong>Ways to get closer to your budget</strong>
+
+                    {% for idea in trip["savings"] %}
+                        <p>{{ idea }}</p>
+                    {% endfor %}
+
+                    <p class="small-note">
+                        These are what-if calculations,
+                        not actual travel deals.
+                    </p>
+
+                </div>
+
 
             {% endif %}
 
@@ -183,9 +203,20 @@
     not a forecast. Weather ratings use simple rules.
 </p>
 
-<a href="{{ url_for('index') }}"
-   class="main-button link-button">
-    Compare again
-</a>
+
+<div class="bottom-actions">
+
+    <a href="{{ url_for('index') }}"
+       class="outline-button">
+        Compare again
+    </a>
+
+    <a href="{{ url_for('itinerary') }}"
+       class="main-button">
+        Plan daily activities
+    </a>
+
+</div>
+
 
 {% endblock %}

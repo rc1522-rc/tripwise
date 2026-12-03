@@ -16,6 +16,9 @@ The goal of the application is to help users compare travel destinations based o
 - Recommends the best overall destination.
 - Recommends the best destination within the user's budget.
 - Handles invalid form inputs and unavailable weather data.
+- Provides budget-saving suggestions for trips that exceed the user's budget.
+- Includes a simple itinerary planner for organizing up to five days of activities.
+- Calculates estimated activity spending for the itinerary.
 
 ## How the Application Works
 
@@ -55,6 +58,12 @@ In the project folder, run:
 Then open the following address in a web browser:
 
 http://127.0.0.1:5000
+
+The itinerary planner can be accessed by clicking
+"Itinerary planner" in the website navigation,
+or by visiting:
+
+http://127.0.0.1:5000/itinerary
 
 To stop the application, press Control + C in the terminal.
 
@@ -97,19 +106,20 @@ Sensitive files such as .env are excluded through .gitignore.
 - tests/: Automated tests
 - requirements.txt: Python dependencies
 - .github/workflows/tests.yml: GitHub Actions configuration
+- templates/itinerary.html: Daily itinerary form and results
 
 ## Limitations and Future Improvements
 
-The current version compares three destinations using estimated prices and sample ratings.
+The itinerary planner currently supports up to five days of activities. It calculates a separate activity estimate, but this amount is not automatically added to the main trip budget.
 
-The weather calculations use one historical week from 2025, which is useful for testing the API but does not represent typical weather for an entire season.
+The application does not save itinerary information after the user leaves the page.
 
-In the future, I would like to add more destinations, compare multiple years of weather data, build a daily itinerary planner, and offer more detailed group expense tracking.
+In the future, I would like to add more destinations, compare multiple years of historical weather data, allow users to save their plans, and provide more detailed group expense tracking.
 
 ## Development Process
 
-I built the project individually, starting with a Google Colab prototype for the original project proposal. I coded out what I needed to have on VS code on Colab and transferred the code during development.
+I built the project individually, starting with a Google Colab prototype for the original project proposal. I coded out what I needed to have on VS code via Colab and transferred the code during development.
 
-I then moved the calculations into a Python module, created automated tests, and developed the Flask website. I also transferred my readme instructions from colab to vs code.
+I then moved the calculations into a Python module, created automated tests, and developed the Flask website. I also transferred my readme instructions from Colab to vs code near the end of my development process.
 
 I used GitHub Desktop for version control and GitHub Actions for automated testing.
