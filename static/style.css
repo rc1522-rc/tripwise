@@ -246,3 +246,276 @@ hr {
         display: none;
     }
 }
+
+
+/* TripWise design improvements */
+
+body {
+    background: linear-gradient(180deg, #edf5fb, #f6f8fc);
+    color: #172b42;
+}
+
+/* Navigation */
+
+.site-header {
+    background: #102d46;
+    border-bottom: none;
+}
+
+.brand {
+    color: white;
+    letter-spacing: -0.7px;
+}
+
+.top-links {
+    display: flex;
+    gap: 24px;
+}
+
+.top-links a {
+    color: #e4eef6;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.top-links a:hover {
+    color: #8ee0d4;
+}
+
+/* Main homepage banner */
+
+.hero-home {
+    max-width: none;
+    padding: 54px;
+    margin: 30px 0 26px;
+    border-radius: 22px;
+    color: white;
+
+    background: linear-gradient(
+        125deg,
+        #123450,
+        #145e75 68%,
+        #20948d
+    );
+
+    box-shadow: 0 16px 38px rgba(16, 49, 76, 0.16);
+}
+
+.hero-home h1 {
+    font-size: 52px;
+    line-height: 1.12;
+    letter-spacing: -1.2px;
+    margin-bottom: 18px;
+}
+
+.hero-home h1 span {
+    display: block;
+    color: #9bf1df;
+}
+
+.hero-home p {
+    color: #e3f2f5;
+    max-width: 680px;
+    font-size: 17px;
+}
+
+.hero-home .eyebrow {
+    color: #a6f0df;
+}
+
+.hero-actions,
+.bottom-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.hero-facts {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.hero-facts span {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    padding: 6px 12px;
+    color: white;
+    font-size: 13px;
+}
+
+/* Buttons */
+
+.main-button {
+    background: #177a74;
+    box-shadow: 0 4px 12px rgba(15, 96, 92, 0.18);
+}
+
+.main-button:hover {
+    background: #12645e;
+}
+
+.hero-home .main-button {
+    background: white;
+    color: #12475b;
+}
+
+.hero-home .main-button:hover {
+    background: #e0f9f2;
+}
+
+.outline-button {
+    display: inline-block;
+    padding: 13px 23px;
+    border: 1px solid #91c5cd;
+    border-radius: 8px;
+    color: #15516a;
+    background: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.hero-home .outline-button {
+    border-color: rgba(255, 255, 255, 0.65);
+    color: white;
+    background: transparent;
+}
+
+/* Form sections and destination cards */
+
+.panel {
+    border-radius: 16px;
+    border-color: #e1e9f1;
+    box-shadow: 0 8px 26px rgba(24, 52, 76, 0.05);
+}
+
+.panel h2 {
+    color: #153a54;
+}
+
+input:focus,
+select:focus {
+    border-color: #178b83;
+    outline: 2px solid #c5eae4;
+}
+
+.destination-card,
+.result-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #dce7ee;
+    box-shadow: 0 5px 18px rgba(19, 60, 83, 0.05);
+}
+
+.destination-card h3 {
+    font-size: 22px;
+}
+
+/* Recommendation results */
+
+.recommendation {
+    border: 1px solid #c9e9e3;
+    background: linear-gradient(135deg, #e8faf5, #f0f7ff);
+    border-radius: 15px;
+}
+
+.results-hero {
+    max-width: none;
+    padding: 35px 0 22px;
+}
+
+.result-card:first-child {
+    border: 2px solid #14867f;
+}
+
+/* Score bars */
+
+.score-track {
+    height: 9px;
+    border-radius: 20px;
+    background: #e7eff3;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1b91a6, #25aa84);
+    border-radius: 20px;
+}
+
+/* Budget saving recommendations */
+
+.savings-box {
+    padding: 13px;
+    margin: 16px 0;
+    border-radius: 10px;
+    background: #fff7e6;
+    border: 1px solid #ead5aa;
+    font-size: 14px;
+}
+
+.savings-box p {
+    margin: 7px 0;
+}
+
+/* Itinerary planner */
+
+.activity-row {
+    padding: 16px 0;
+    border-bottom: 1px solid #e3ebf0;
+}
+
+.plan-day {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e4edf2;
+}
+
+.day-number {
+    min-width: 70px;
+    font-weight: bold;
+    color: #147a74;
+}
+
+.plan-day p {
+    margin: 4px 0 0;
+}
+
+.plan-total {
+    font-size: 20px;
+    font-weight: bold;
+    color: #174b61;
+}
+
+/* Smaller screens */
+
+@media (max-width: 760px) {
+
+    .hero-home {
+        padding: 30px 22px;
+    }
+
+    .hero-home h1 {
+        font-size: 38px;
+    }
+
+    .top-links {
+        gap: 12px;
+    }
+
+    .top-links a {
+        font-size: 12px;
+    }
+
+    .hero-facts {
+        gap: 7px;
+    }
+}

@@ -240,3 +240,32 @@ def recommend_trips(trips, budget):
             break
 
     return best_overall, best_affordable
+
+
+def savings_options(trip, budget, travelers):
+    """Show ways an over-budget trip could fit the budget."""
+
+    extra = round(trip["cost"] - budget, 2)
+    options = []
+
+    if extra <= 0:
+        return options
+
+    if trip["flight"] >= extra:
+        options.append(
+            "Reduce the flight estimate by $%.2f per person." % extra
+        )
+
+    hotel_savings = round(extra * travelers, 2)
+
+    if trip["hotel"] >= hotel_savings:
+        options.append(
+            "Or reduce the total group hotel estimate by $%.2f." % hotel_savings
+        )
+
+    if len(options) == 0:
+        options.append(
+            "Look for a total of $%.2f in savings per person across expenses." % extra
+        )
+
+    return options

@@ -13,7 +13,8 @@ from tripwise import (
     weather_rating,
     overall_score,
     get_weather,
-    recommend_trips
+    recommend_trips,
+    savings_options
 )
 
 app = Flask(__name__)
@@ -147,6 +148,11 @@ def index():
                 max(0, trip["cost"] - budget), 2
             )
 
+
+            trip["savings"] = savings_options(
+                trip, budget, travelers
+            )
+
         best_overall, best_affordable = recommend_trips(
             trips, budget
         )
@@ -176,6 +182,79 @@ def index():
         error=None
     )
 
+
+@app.route("/itinerary", methods=["GET", "POST"])
+def itinerary():
+    """Create a simple day-by-day activity plan."""
+
+    if request.method == "POST":
+
+        try:
+            destination = request.form.get("destination", "")
+            day_count = int(request.form.get("days", ""))
+
+            names = []
+
+            for trip in DESTINATIONS:
+                names.append(trip["name"])
+
+            if destination not in names or day_count < 1 or day_count > 5:
+                raise ValueError
+
+            plan = []
+            total_cost = 0
+
+            for day in range(1, day_count + 1):
+
+                activity = request.form.get(
+                    "activity_" + str(day), ""
+                ).strip()
+
+                cost = float(
+                    request.form.get("cost_" + str(day), "")
+                )
+
+                if len(activity) == 0 or len(activity) > 100:
+                    raise ValueError
+
+                if not valid_number(cost, 0, 10000):
+                    raise ValueError
+
+                plan.append({
+                    "day": day,
+                    "activity": activity,
+                    "cost": cost
+                })
+
+                total_cost = total_cost + cost
+
+        except (ValueError, TypeError):
+
+            return render_template(
+                "itinerary.html",
+                destinations=DESTINATIONS,
+                values=request.form,
+                plan=None,
+                error="Enter a destination, 1-5 days, and an activity and valid cost for each chosen day."
+            ), 400
+
+        return render_template(
+            "itinerary.html",
+            destinations=DESTINATIONS,
+            values=request.form,
+            plan=plan,
+            destination=destination,
+            total_cost=round(total_cost, 2),
+            error=None
+        )
+
+    return render_template(
+        "itinerary.html",
+        destinations=DESTINATIONS,
+        values={},
+        plan=None,
+        error=None
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -3,17 +3,45 @@
 
 {% block content %}
 
-<section class="hero">
-    <p class="eyebrow">TRAVEL PLANNING MADE SIMPLE</p>
 
-    <h1>Choose a trip based on more than price.</h1>
+<section class="hero hero-home">
+
+    <p class="eyebrow">YOUR NEXT TRIP, MADE EASIER</p>
+
+    <h1>
+        Less guessing.
+        <span>Better getaways.</span>
+    </h1>
 
     <p>
-        Compare Tokyo, Bangkok, and Barcelona using your
-        budget, interests, and historical weather.
-        You can also change the example travel costs.
+        Compare trip costs, see historical weather, and
+        find the destination that matches your priorities,
+        not just the lowest price.
     </p>
+
+    <div class="hero-actions">
+
+        <a class="main-button" href="#trip-form">
+            Compare destinations
+        </a>
+
+        <a class="outline-button"
+           href="{{ url_for('itinerary') }}">
+            Build an itinerary
+        </a>
+
+    </div>
+
+    <div class="hero-facts">
+
+        <span>3 destinations</span>
+        <span>Personalized scores</span>
+        <span>Weather comparisons</span>
+
+    </div>
+
 </section>
+
 
 {% if error %}
 <div class="error">
@@ -21,7 +49,7 @@
 </div>
 {% endif %}
 
-<form method="POST" action="{{ url_for('index') }}">
+<form id="trip-form" method="POST" action="{{ url_for('index') }}">
 
     <section class="panel">
 
@@ -135,6 +163,8 @@
             {% for trip in destinations %}
 
             <div class="destination-card">
+
+                <p class="eyebrow">DESTINATION {{ loop.index }}</p>
 
                 <h3>{{ trip["name"] }}</h3>
 

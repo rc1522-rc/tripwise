@@ -7,7 +7,8 @@ from tripwise import (
     affordability_rating,
     weather_rating,
     overall_score,
-    recommend_trips
+    recommend_trips,
+    savings_options
 )
 
 
@@ -79,3 +80,19 @@ def test_none_within_budget():
 
     assert best["name"] == "A"
     assert affordable is None
+
+
+def test_savings_options():
+
+    tokyo = DESTINATIONS[0].copy()
+
+    tokyo["cost"] = cost_per_person(tokyo, 4)
+
+    suggestions = savings_options(tokyo, 2000, 4)
+
+    assert len(suggestions) == 2
+    assert "$50.00" in suggestions[0]
+    assert "$200.00" in suggestions[1]
+
+    assert savings_options(tokyo, 2100, 4) == []
+
